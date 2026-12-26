@@ -1,31 +1,6 @@
----
-project: aio-dynamic-push
-status: ing
-date: 2026
-update: 2026-09-01-星期二
----
+# 动态推送工具
 
-## 当前开发任务
-
-- **当前模块**：动态推送工具
-- **本轮目标**：待确认
-- **测试命令**：待确认
-- **部署方式**：待确认
-
-## 关联 Obsidian 项目
-
-- **Obsidian 项目绝对路径**：待确认（可能无独立 Obsidian 项目）
-- **项目首页文件**：待确认
-- **需求事实源文件**：待确认
-- **最后双向同步时间**：2026-09-01
-- **待回写变更**：无
-
-## 项目说明
-
-AI 动态推送工具，GitHub 仓库 `jukkau/aio-dynamic-push`。
-
-## 仓库文档索引
-
-- API 文档：无
-- ADR：无
-- 部署文档：无
+- [GitHub 仓库](https://github.com/jukkau/aio-dynamic-push)
+- 程序从 [main.py](main.py) 启动。查询任务在 `query_task/`，推送渠道在 `push_channel/`，公共逻辑在 `common/`。
+- 依赖见 [pyproject.toml](pyproject.toml) 和 `uv.lock`。容器启动方式见 [Dockerfile](Dockerfile) 与 [entrypoint.sh](entrypoint.sh)，运行时挂载配置到容器内的 `/mnt/config.yml`。
+- 调试前核对目标渠道，避免向真实收件人发送测试消息。
